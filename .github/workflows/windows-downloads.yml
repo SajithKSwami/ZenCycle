@@ -1,0 +1,25 @@
+name: Windows installer downloads
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: windows-downloads
+
+jobs:
+  count:
+    if: github.repository == 'SajithKSwami/ZenCycle'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check published installers and notify the maintainer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/download-alert.mjs
